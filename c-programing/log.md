@@ -14,12 +14,12 @@
 | **2** | Decision-making (`if`, `if-else`, nested `if`) | ✅ | ⬜ | ⬜ |
 | **3** | Decision-making (`switch-case`) | ✅ | ⬜ | ⬜ |
 | **4** | Simple loops (`for`, `while`, `do-while`, `EOF`) | ✅ | ⬜ | ⬜ |
-| **5** | Nested loops (patterns, Armstrong, perfect) | ✅ | ✅ (`29-12-26/`) | 🎯 Today's Viva (1 PM) |
-| **6** | Standard library (`ctype.h`, `math.h`) & menus | ✅ | ✅ (`29-12-26/`) | 🎯 Today's Viva (1 PM) |
-| **7** | User-defined functions | ✅ | ✅ (`29-12-26/`) | 🎯 Today's Viva (1 PM) |
-| **8** | Recursive functions | ✅ | ⬜ | ⬜ |
-| **9** | 1-D Arrays & functions (search & sort) | ✅ | ⬜ | ⬜ |
-| **10** | 2-D Arrays (matrices) & functions | ✅ | ⬜ | ⬜ |
+| **5** | Nested loops (patterns, Armstrong, perfect) | ✅ | ✅ (`29-12-26/`) | ✅ `2/5` *(late sub)* |
+| **6** | Standard library (`ctype.h`, `math.h`) & menus | ✅ | ✅ (`29-12-26/`) | ✅ `2/5` *(late sub)* |
+| **7** | User-defined functions | ✅ | ✅ (`29-12-26/`) | ✅ `3/5` *(viva done)* |
+| **8** | Recursive functions | ✅ | ⬜ | ✅ `2/5` *(viva done)* |
+| **9** | 1-D Arrays & functions (search & sort) | ✅ | ⬜ | ✅ `3/5` *(viva done)* |
+| **10** | 2-D Arrays (matrices) & functions | ✅ | ⬜ | 🔜 Check with class teacher |
 
 ---
 
@@ -299,3 +299,23 @@ void printNext(char ch, int n) {
   - Practiced real terminal Git (`status`, `add <file>`, `add .`, `add -A`, `commit -m`, `push origin main`) instead of IDE buttons.
   - Learned why `git add r&cP2.c` failed in PowerShell (`&` needs quotes: `"r&cP2.c"`), and why `git add .` only stages the current folder while `git add -A` stages the whole repo.
 - **Mock Viva Result (11:48 AM):** Scored **4.5 / 5** — nailed `while` vs `do-while`, missing `break` fall-through, `void`, and Armstrong; reviewed `-lm` and `D-C-D` before heading to the 1:00 PM viva.
+
+---
+
+### 🏁 Post-Viva Outcome (4:10 PM Update)
+- **What actually happened at the 1:00 PM Viva:**
+  - Today was the final submission date for the complete lab book.
+  - **Ex. 5 & 6:** Got **`2 / 5`** each (due to late submission — no viva taken on 5 & 6).
+  - **Ma'am actually took viva on Ex. 7, 8, and 9:**
+    - **Ex. 7 (Functions):** **`3 / 5`**
+    - **Ex. 8 (Recursion):** **`2 / 5`**
+    - **Ex. 9 (1-D Arrays):** **`3 / 5`**
+  - **Ex. 10 (2-D Arrays / Matrices):** Didn't realize Ex. 10 was just 2-D arrays, honestly told Ma'am I hadn't studied it → Ma'am asked me to **get Ex. 10 checked by the class teacher**.
+- **Internal Marks Reality Check:**
+  - Across the 9 checked exercises: 1×`1`, 4×`2`, 3×`3`, 1×`4` = `22 / 45`.
+  - With an estimated `3 / 5` on Ex. 10 → **`25 / 50`** → converts to **`7.5` (≈ `8 / 15`)** (comfortably passing!).
+  - **Upcoming Online MCQ Test (10 Marks via Google Classroom link):** Targeting **`10 / 10`** to bring total Internal Practical up to **`~17–18 / 25`**!
+- **Next Targets:**
+  - [ ] Learn **Exercise 10 (2-D Arrays / Matrices)** & get it checked by class teacher.
+  - [ ] Practice **C Sem-1 Online MCQ Traps** to aim for `10 / 10`.
+  - [ ] Start **Digital Electronics External Practical Slips (8 slips)** prep!
