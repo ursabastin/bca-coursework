@@ -1,0 +1,1575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FY BCA Sem 1 — Marks System &amp; Expected SGPA</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <script>
+    (function () {
+      var hostBg = getComputedStyle(document.documentElement).getPropertyValue('--background').trim();
+      if (!hostBg) {
+        document.documentElement.setAttribute('data-standalone', 'true');
+        var saved = null;
+        try { saved = localStorage.getItem('sem1-map-theme'); } catch (e) {}
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.setAttribute('data-theme', saved || (prefersDark ? 'dark' : 'light'));
+      }
+    })();
+  </script>
+  <style>
+    /* Standalone browser theme tokens (active only when opened outside Antigravity) */
+    html[data-standalone="true"][data-theme="dark"] {
+      --background: #0b0f17;
+      --card: #131926;
+      --border: #243044;
+      --card-border: #243044;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --primary: #3b82f6;
+      --primary-foreground: #ffffff;
+      --secondary: #1e293b;
+      --secondary-foreground: #e2e8f0;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --error: #ef4444;
+      --chart-1: #0ea5e9;
+      --chart-2: #8b5cf6;
+      color-scheme: dark;
+    }
+
+    html[data-standalone="true"][data-theme="light"] {
+      --background: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --card-border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --secondary: #f1f5f9;
+      --secondary-foreground: #0f172a;
+      --success: #059669;
+      --warning: #d97706;
+      --error: #dc2626;
+      --chart-1: #0284c7;
+      --chart-2: #7c3aed;
+      color-scheme: light;
+    }
+
+    html[data-standalone="true"] body {
+      font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      background-color: var(--background);
+      color: var(--foreground);
+      min-height: 100vh;
+    }
+
+    html:not([data-standalone="true"]) #theme-toggle-btn {
+      display: none;
+    }
+
+    .pill-primary {
+      background-color: color-mix(in srgb, var(--primary) 15%, transparent);
+      color: var(--primary);
+    }
+    .pill-success {
+      background-color: color-mix(in srgb, var(--success) 15%, transparent);
+      color: var(--success);
+    }
+    .pill-warning {
+      background-color: color-mix(in srgb, var(--warning) 16%, transparent);
+      color: var(--warning);
+    }
+    .pill-error {
+      background-color: color-mix(in srgb, var(--error) 15%, transparent);
+      color: var(--error);
+    }
+    .box-warning {
+      background-color: color-mix(in srgb, var(--warning) 10%, transparent);
+      border-color: var(--warning);
+    }
+    .box-primary {
+      background-color: color-mix(in srgb, var(--primary) 8%, transparent);
+      border-color: color-mix(in srgb, var(--primary) 45%, var(--border));
+    }
+    .surface-subtle {
+      background-color: color-mix(in srgb, var(--background) 60%, transparent);
+    }
+    .hover-subtle:hover {
+      background-color: color-mix(in srgb, var(--background) 45%, transparent);
+    }
+    .border-primary-soft {
+      border-color: color-mix(in srgb, var(--primary) 50%, var(--border));
+    }
+
+    .seg { transition: opacity 0.15s ease; }
+    .seg:hover { opacity: 0.88; }
+    .tab-btn[data-active="true"] {
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .filter-btn[data-active="true"] {
+      background-color: var(--secondary);
+      color: var(--secondary-foreground);
+      border-color: var(--primary);
+    }
+    .hatch-missing {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 5px,
+        rgba(0, 0, 0, 0.18) 5px,
+        rgba(0, 0, 0, 0.18) 10px
+      );
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-5xl mx-auto px-4 py-5 space-y-6 min-w-0">
+
+    <!-- Header -->
+    <header class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 pb-4 border-b border-[var(--border)]">
+      <div class="space-y-1 min-w-0">
+        <div class="inline-flex flex-wrap items-center gap-2 text-xs font-medium text-[var(--muted-foreground)]">
+          <span class="px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--border)]">MES Abasaheb Garware College (Autonomous)</span>
+          <span>FY BCA (NEP 2.0) · Sem 1</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-bold tracking-tight">Semester 1 Marks System &amp; Expected SGPA</h1>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+          <strong class="text-[var(--foreground)]">3 × 100-Mark Subjects</strong> (300m · 12 Cr) + <strong class="text-[var(--foreground)]">5 × 50-Mark Subjects</strong> (250m · 10 Cr) = <strong class="text-[var(--foreground)]">550 Marks · 22 Credits</strong>
+        </p>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <span class="text-xs text-[var(--muted-foreground)] font-mono">Updated: 30 Dec 2026 · SPPU NEP 2024 Confirmed</span>
+        <button id="theme-toggle-btn" onclick="toggleStandaloneTheme()" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] hover-subtle cursor-pointer" title="Switch Light / Dark theme">
+          Toggle Theme
+        </button>
+      </div>
+    </header>
+
+    <!-- 100-Mark vs 50-Mark Split Banner -->
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-3">
+      <div class="bg-[var(--card)] border border-primary-soft rounded-xl p-4 space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-bold uppercase tracking-wide text-[var(--primary)]">100-Mark Subjects (4 Credits Each)</span>
+          <span class="font-mono text-xs font-bold px-2 py-0.5 rounded pill-primary">300 / 550m · 54.5% SGPA</span>
+        </div>
+        <div class="text-sm font-semibold">C Programming · Digital Electronics · Graph Theory</div>
+        <div class="text-xs text-[var(--muted-foreground)]">
+          Each has <strong>2 courses</strong> on your marksheet: <strong>Theory (25 INT + 25 EXT)</strong> + <strong>Practical (25 INT + 25 EXT)</strong> = <strong>100 marks</strong>. Both <strong>EXT Theory</strong> &amp; <strong>EXT Practical</strong> apply.
+        </div>
+      </div>
+
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-bold uppercase tracking-wide text-[var(--muted-foreground)]">50-Mark Subjects (2 Credits Each)</span>
+          <span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)]">250 / 550m · 45.5% SGPA</span>
+        </div>
+        <div class="text-sm font-semibold">Web Designing · English · EVS · Journalism · IKS</div>
+        <div class="text-xs text-[var(--muted-foreground)]">
+          Each is <strong>1 course (25 INT + 25 EXT = 50 marks)</strong>. <strong>Web Designing</strong> has <strong>EXT Practical ONLY</strong> (7 Jan, 25/25 INT already done!). English, EVS &amp; Journalism have <strong>EXT Theory ONLY</strong>. IKS is BORI online (99/100).
+        </div>
+      </div>
+    </section>
+
+    <!-- KPI Summary Cards -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 space-y-1">
+        <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+          <span>Done &amp; Confirmed</span>
+          <span class="w-2.5 h-2.5 rounded-full bg-[var(--success)]"></span>
+        </div>
+        <div class="text-2xl font-bold font-mono tabular-nums">195 <span class="text-xs font-normal text-[var(--muted-foreground)]">/ 550</span></div>
+        <div class="text-xs text-[var(--muted-foreground)]">35.5% · All 3 Lab Books Checked</div>
+      </div>
+
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 space-y-1">
+        <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+          <span>Clear &amp; Scheduled</span>
+          <span class="w-2.5 h-2.5 rounded-full bg-[var(--chart-1)]"></span>
+        </div>
+        <div class="text-2xl font-bold font-mono tabular-nums">135 <span class="text-xs font-normal text-[var(--muted-foreground)]">/ 550</span></div>
+        <div class="text-xs text-[var(--muted-foreground)]">24.5% · Graph Asgn + MCQs + EXT PR</div>
+      </div>
+
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 space-y-1">
+        <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+          <span>Clear, Date TBA</span>
+          <span class="w-2.5 h-2.5 rounded-full bg-[var(--chart-2)]"></span>
+        </div>
+        <div class="text-2xl font-bold font-mono tabular-nums">150 <span class="text-xs font-normal text-[var(--muted-foreground)]">/ 550</span></div>
+        <div class="text-xs text-[var(--muted-foreground)]">27.3% · 6 External Theory SEE</div>
+      </div>
+
+      <div class="bg-[var(--card)] border border-[var(--warning)] rounded-xl p-3.5 space-y-1">
+        <div class="flex items-center justify-between text-xs text-[var(--warning)] font-medium">
+          <span>Needs Confirmation</span>
+          <span class="w-2.5 h-2.5 rounded-full bg-[var(--warning)]"></span>
+        </div>
+        <div class="text-2xl font-bold font-mono tabular-nums text-[var(--warning)]">70 <span class="text-xs font-normal text-[var(--muted-foreground)]">/ 550</span></div>
+        <div class="text-xs text-[var(--muted-foreground)]">12.7% · 4 Quick Checks</div>
+      </div>
+    </section>
+
+    <!-- Overall 550-Mark Clarity Bar -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+        <span class="font-semibold">Overall Clarity: <span class="text-[var(--success)]">480 / 550 marks (87.3%) clear</span> · <span class="text-[var(--warning)]">70 marks (12.7%) to confirm</span></span>
+        <span class="text-[var(--muted-foreground)] font-mono">INT 275 + EXT 275 = 550</span>
+      </div>
+      <div class="w-full h-5 rounded-lg overflow-hidden flex bg-[var(--background)] border border-[var(--border)]">
+        <div style="width: 35.45%; background-color: var(--success);" class="h-full flex items-center justify-center text-xs font-mono font-semibold text-[var(--primary-foreground)]" title="Done & Confirmed: 195 marks">195</div>
+        <div style="width: 24.55%; background-color: var(--chart-1);" class="h-full flex items-center justify-center text-xs font-mono font-semibold text-[var(--primary-foreground)]" title="Clear & Scheduled (Graph Asgn 5m + MCQs 30m + EXT PR 100m): 135 marks">135</div>
+        <div style="width: 27.27%; background-color: var(--chart-2);" class="h-full flex items-center justify-center text-xs font-mono font-semibold text-[var(--primary-foreground)]" title="External Theory SEE (Date TBA): 150 marks">150</div>
+        <div style="width: 12.73%; background-color: var(--warning);" class="h-full hatch-missing flex items-center justify-center text-xs font-mono font-semibold text-[var(--primary-foreground)]" title="Missing / Needs Confirmation: 70 marks">70</div>
+      </div>
+      <div class="flex flex-wrap gap-x-5 gap-y-1.5 text-xs text-[var(--muted-foreground)] pt-0.5">
+        <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-[var(--success)] inline-block"></span>Done &amp; Confirmed</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-[var(--chart-1)] inline-block"></span>Clear &amp; Scheduled / Pending</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-[var(--chart-2)] inline-block"></span>Clear Rule, Exam Date TBA (Theory SEE)</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-[var(--warning)] hatch-missing inline-block"></span>Missing / Confirm with Teacher</span>
+      </div>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <nav class="flex items-center gap-2 overflow-x-auto whitespace-nowrap pb-1">
+      <button onclick="switchTab('overview')" id="tab-overview" data-active="true" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] cursor-pointer">
+        Marks Map + My SGPA
+      </button>
+      <button onclick="switchTab('missing')" id="tab-missing" data-active="false" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] cursor-pointer">
+        Missing Info Checklist (4)
+      </button>
+      <button onclick="switchTab('timeline')" id="tab-timeline" data-active="false" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] cursor-pointer">
+        Jan 1–9 Practical Crunch
+      </button>
+      <button onclick="switchTab('sgpa')" id="tab-sgpa" data-active="false" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] cursor-pointer">
+        SGPA &amp; Passing Rules
+      </button>
+    </nav>
+
+    <!-- VIEW 1: SECTION 1 (MARKS MAP) + SECTION 2 (MY MARKS & EXPECTED SGPA) -->
+    <div id="view-overview" class="space-y-8">
+
+      <!-- SECTION 1: 100-MARK VS 50-MARK SUBJECTS -->
+      <section class="space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-mono font-bold px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">SECTION 1</span>
+            <h2 class="text-base font-bold">Marks Structure: 100-Mark vs. 50-Mark Subjects</h2>
+          </div>
+          <a href="#section-my-sgpa" class="text-xs font-semibold text-[var(--primary)] hover:underline">Jump to Section 2: My Expected SGPA ↓</a>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="setFilter('all')" id="flt-all" data-active="true" class="filter-btn px-3 py-1 rounded-md text-xs border border-[var(--border)] bg-[var(--card)] cursor-pointer">All Subjects (8)</button>
+            <button onclick="setFilter('100')" id="flt-100" data-active="false" class="filter-btn px-3 py-1 rounded-md text-xs border border-[var(--border)] bg-[var(--card)] cursor-pointer">100-Mark Subjects (3)</button>
+            <button onclick="setFilter('50')" id="flt-50" data-active="false" class="filter-btn px-3 py-1 rounded-md text-xs border border-[var(--border)] bg-[var(--card)] cursor-pointer">50-Mark Subjects (5)</button>
+            <button onclick="setFilter('gaps')" id="flt-gaps" data-active="false" class="filter-btn px-3 py-1 rounded-md text-xs border border-[var(--border)] bg-[var(--card)] cursor-pointer">Has Missing Info (4)</button>
+          </div>
+          <span class="text-xs text-[var(--muted-foreground)]">Click any subject to inspect exact mark splits</span>
+        </div>
+
+        <!-- 100-Mark Section -->
+        <div id="sec-100" class="space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+            <h3 class="text-sm font-bold flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-mono text-xs">100 MARKS EACH</span>
+              <span>Core Subjects — EXT Theory + EXT Practical (300 Marks · 12 Credits)</span>
+            </h3>
+            <span class="text-xs text-[var(--muted-foreground)] font-mono">2 Marksheet Rows per Subject</span>
+          </div>
+          <div id="list-100" class="space-y-3"></div>
+        </div>
+
+        <!-- 50-Mark Section -->
+        <div id="sec-50" class="space-y-2.5 pt-1">
+          <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+            <h3 class="text-sm font-bold flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] font-mono text-xs">50 MARKS EACH</span>
+              <span>Single-Course Subjects (250 Marks · 10 Credits)</span>
+            </h3>
+            <span class="text-xs text-[var(--muted-foreground)] font-mono">1 Marksheet Row per Subject</span>
+          </div>
+          <div id="list-50" class="space-y-3"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: WHAT'S IN YOUR HANDS + 4 SGPA SIMULATIONS (READ-ONLY) -->
+      <section id="section-my-sgpa" class="space-y-5 pt-6 border-t-2 border-[var(--border)]">
+        <div class="space-y-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-mono font-bold px-2 py-0.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)]">SECTION 2</span>
+            <h2 class="text-base sm:text-lg font-bold">What’s Still In Your Hands &amp; 4 SGPA Simulations</h2>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)]">
+            Your current <strong>6/10 CE-I</strong> &amp; <strong>7/10 Internal Written</strong> happened <strong>without proper study</strong> — and only touched ~25% of the semester. Here is how much you still control and where 4 levels of effort take your Sem 1 SGPA.
+          </p>
+        </div>
+
+        <!-- What's Still In Your Hands vs Unclear -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-bold uppercase tracking-wide text-[var(--muted-foreground)]">Already Locked</span>
+              <span class="font-mono font-bold px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)]">195m · 35.5%</span>
+            </div>
+            <div class="text-sm font-bold">Tests, Assignments, Lab Books &amp; IKS</div>
+            <p class="text-[var(--muted-foreground)]">
+              CE-I (40m), Written (70m), Web/C/Elc Asgns (15m), All 3 Lab Books (45m: Elc C ~12/15, Graph 27/45 → 9/15, C 27/50 → 8/15), IKS BORI (25m+).
+            </p>
+          </div>
+
+          <div class="bg-[var(--card)] border-2 border-[var(--success)] rounded-xl p-4 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-bold uppercase tracking-wide text-[var(--success)]">Still In Your Hands</span>
+              <span class="font-mono font-bold px-2 py-0.5 rounded pill-success">315m · 57.3%</span>
+            </div>
+            <div class="text-sm font-bold">You Still Control Nearly 60% of Sem 1</div>
+            <p class="text-[var(--muted-foreground)]">
+              <strong>150m</strong> External Theory SEE + <strong>100m</strong> Jan 4–9 External Practicals + <strong>30m</strong> Jan 1–2 MCQs + <strong>5m</strong> Graph Assignment + <strong>30m</strong> upcoming Eng/OE CA!
+            </p>
+          </div>
+
+          <div class="bg-[var(--card)] border border-[var(--warning)] rounded-xl p-4 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-bold uppercase tracking-wide text-[var(--warning)]">Still Unclear Out There</span>
+              <span class="font-mono font-bold px-2 py-0.5 rounded pill-warning">70m · 4 Checks</span>
+            </div>
+            <div class="text-sm font-bold">Confirm With Teachers ASAP</div>
+            <p class="text-[var(--muted-foreground)]">
+              <strong>High:</strong> English (15m CA) &amp; Journalism (15m CA) — still winnable once announced!<br/>
+              <strong>Confirm:</strong> IKS BORI covers EXT (25m)? EVS 24 Oct Asgn = full 15m?
+            </p>
+          </div>
+        </div>
+
+        <!-- 4 Simulation Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3" id="sim-cards"></div>
+
+        <!-- Visual 4-Simulation SGPA Ladder -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span id="sim-ladder-title" class="font-bold">SGPA Progression Across the 4 Simulations — System A (SPPU NEP 2024: 90 / 75 / 60)</span>
+            <span id="sim-ladder-upside" class="font-mono text-[var(--muted-foreground)]">Upside from studying properly: <strong class="text-[var(--success)]">+0.37 to +1.10 SGPA</strong></span>
+          </div>
+          <div id="sim-bars" class="space-y-2.5"></div>
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)] pt-1 border-t border-[var(--border)]">
+            <span><strong class="text-[var(--success)]">✓ Grading System Locked:</strong> Official <strong>SPPU NEP 2024 Standard (90=O · 75=A+ · 60=A)</strong> confirmed.</span>
+            <div class="flex items-center gap-3">
+              <a href="#section-targets" class="font-semibold text-[var(--primary)] hover:underline">Section 3: Exact Marks Needed ↓</a>
+              <a href="#section-grade-systems" class="font-semibold text-[var(--success)] hover:underline">Section 4: Official Grade Table ↓</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Full 11-Course 4-Simulation Comparison Matrix -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden">
+          <div class="px-4 py-3 border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm font-bold">All 11 Courses Across the 4 Simulations (Marks /50 &amp; Grade)</h3>
+            <span id="matrix-scale-badge" class="text-xs text-[var(--muted-foreground)] font-mono">Using System A (90=O · 75=A+ · 60=A)</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs text-left border-collapse">
+              <thead>
+                <tr class="border-b border-[var(--border)] bg-[var(--background)]/60 text-[var(--muted-foreground)]">
+                  <th class="py-2.5 px-3">Course (2 Cr)</th>
+                  <th class="py-2.5 px-3">Current Base</th>
+                  <th class="py-2.5 px-3 text-center">Sim 1<br/><span id="hdr-s1" class="font-mono text-[var(--foreground)]">8.45</span></th>
+                  <th class="py-2.5 px-3 text-center">Sim 2<br/><span id="hdr-s2" class="font-mono text-[var(--chart-1)]">8.82</span></th>
+                  <th class="py-2.5 px-3 text-center">Sim 3<br/><span id="hdr-s3" class="font-mono text-[var(--primary)]">9.18</span></th>
+                  <th class="py-2.5 px-3 text-center">Sim 4<br/><span id="hdr-s4" class="font-mono text-[var(--success)]">9.55</span></th>
+                </tr>
+              </thead>
+              <tbody id="sgpa-projection-rows" class="divide-y divide-[var(--border)]"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: EXACT MARKS NEEDED NEXT (VISUAL TARGET SCOREBOARD) -->
+      <section id="section-targets" class="space-y-4 pt-6 border-t-2 border-[var(--border)]">
+        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-mono font-bold px-2 py-0.5 rounded bg-[var(--success)] text-[var(--primary-foreground)]">SECTION 3 · ACTION TARGETS</span>
+              <h2 class="text-base sm:text-lg font-bold">Exact Marks You Need Next to Hit A, A+, or O</h2>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)]">
+              Computed directly from your <strong>current real marks</strong> under the confirmed <strong>SPPU NEP 2024 Standard (90=O · 75=A+ · 60=A)</strong>.
+            </p>
+          </div>
+          <span id="targets-scale-pill" class="text-xs font-mono font-semibold px-2.5 py-1 rounded-md pill-success border border-[var(--success)] shrink-0">
+            ✓ Confirmed: SPPU NEP 2024 (90/75/60)
+          </span>
+        </div>
+
+        <!-- 4 Quick Magic-Number Callout Cards -->
+        <div id="magic-numbers-strip" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+
+        <!-- Visual Target Bars for Every Remaining Exam / Course -->
+        <div id="target-meters-list" class="space-y-3"></div>
+      </section>
+
+      <!-- SECTION 4: CONFIRMED OFFICIAL GRADE SYSTEM (SPPU NEP 2024) -->
+      <section id="section-grade-systems" class="space-y-4 pt-6 border-t-2 border-[var(--border)]">
+        <div class="space-y-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-mono font-bold px-2 py-0.5 rounded bg-[var(--success)] text-[var(--primary-foreground)]">SECTION 4 · CONFIRMED</span>
+            <h2 class="text-base sm:text-lg font-bold">Official Grade System: SPPU NEP 2024 Standard (90 / 75 / 60)</h2>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)]">
+            Confirmed as the college’s active 10-point scale for FY BCA (NEP 2.0). All 4 simulations in Section 2 and all exact targets in Section 3 are locked to this table.
+          </p>
+        </div>
+
+        <div id="grade-system-cards" class="grid grid-cols-1 lg:grid-cols-12 gap-4"></div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 text-xs text-[var(--muted-foreground)] flex flex-wrap items-center justify-between gap-2">
+          <span><strong class="text-[var(--foreground)]">Mandatory Passing Rule:</strong> Minimum <strong>40% separately</strong> in Internal (<strong>≥ 10/25</strong>) AND External (<strong>≥ 10/25</strong>) for every 2-credit course.</span>
+          <span class="font-mono text-[var(--foreground)]">SGPA = (Sum of all 11 Grade Points) ÷ 11</span>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- VIEW 2: MISSING INFO CHECKLIST -->
+    <section id="view-missing" class="hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1">
+        <h2 class="text-sm font-bold">The Only 70 Marks Still Unconfirmed (Out of 550)</h2>
+        <p class="text-xs text-[var(--muted-foreground)]">
+          All three 100-mark core subjects + Web Design are now <strong class="text-[var(--success)]">100% clear</strong>! Of the remaining 70 marks, <strong class="text-[var(--foreground)]">40 marks</strong> are already earned/submitted (IKS BORI 99/100 + EVS 24 Oct Assignment), leaving only <strong class="text-[var(--warning)]">30 marks</strong> truly unknown (Indian Journalism 15m + English 15m).
+        </p>
+      </div>
+      <div id="missing-list" class="space-y-3"></div>
+    </section>
+
+    <!-- VIEW 3: JAN 1-9 TIMELINE -->
+    <section id="view-timeline" class="hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-sm font-bold">Jan 1 – Jan 9 Practical Window: 175 Marks at Stake</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Locks in 4 full courses (36.4% of your entire Semester 1 SGPA) before theory exams even start.</p>
+        </div>
+        <span class="px-2.5 py-1 rounded-md bg-[var(--background)] border border-[var(--border)] text-xs font-mono">5 days left to prep (27–31 Dec)</span>
+      </div>
+      <div id="timeline-list" class="space-y-2.5"></div>
+    </section>
+
+    <!-- VIEW 4: SGPA & PASSING RULES -->
+    <section id="view-sgpa" class="hidden space-y-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <h2 class="text-sm font-bold">Exact Semester 1 Formula</h2>
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] font-mono text-xs space-y-1.5">
+            <div>3 × 100-Mark Subjects = <strong>6 courses × 2 Cr = 12 Credits</strong></div>
+            <div>5 × 50-Mark Subjects = <strong>5 courses × 2 Cr = 10 Credits</strong></div>
+            <div>Total = <strong>11 Courses · 22 Credits · 550 Marks</strong></div>
+            <div class="pt-1 text-[var(--primary)] font-semibold">SGPA = (Sum of all 11 Grade Points) ÷ 11</div>
+            <div class="text-[var(--muted-foreground)]">Each 100-mark subject = 2/11 (18.2%) of SGPA · Each 50-mark subject = 1/11 (9.1%)</div>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--warning)] text-xs space-y-1">
+            <div class="font-semibold text-[var(--warning)]">Separate 40% Passing Rule (Prospectus p. 25)</div>
+            <div class="text-[var(--muted-foreground)]">You must pass BOTH heads independently for every single 50-mark course:</div>
+            <ul class="list-disc pl-4 space-y-0.5">
+              <li>Internal (CA): <strong>≥ 10 / 25</strong></li>
+              <li>External (SEE): <strong>≥ 10 / 25</strong></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <h2 class="text-sm font-bold">Marks (Per 50-Mark Course) → Grade Point</h2>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs text-left border-collapse">
+              <thead>
+                <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                  <th class="py-1.5 pr-2">Marks / 50</th>
+                  <th class="py-1.5 pr-2">%</th>
+                  <th class="py-1.5 pr-2">Grade</th>
+                  <th class="py-1.5 text-right">GP</th>
+                </tr>
+              </thead>
+              <tbody class="font-mono divide-y divide-[var(--border)]">
+                <tr><td class="py-1.5 pr-2">45 – 50</td><td class="py-1.5 pr-2">90–100%</td><td class="py-1.5 pr-2 font-sans font-semibold text-[var(--success)]">O (Outstanding)</td><td class="py-1.5 text-right font-bold">10</td></tr>
+                <tr><td class="py-1.5 pr-2">37.5 – 44.5</td><td class="py-1.5 pr-2">75–89%</td><td class="py-1.5 pr-2 font-sans font-semibold">A+ (Excellent)</td><td class="py-1.5 text-right font-bold">9</td></tr>
+                <tr><td class="py-1.5 pr-2">30 – 37</td><td class="py-1.5 pr-2">60–74%</td><td class="py-1.5 pr-2 font-sans">A (Very Good)</td><td class="py-1.5 text-right font-bold">8</td></tr>
+                <tr><td class="py-1.5 pr-2">27.5 – 29.5</td><td class="py-1.5 pr-2">55–59%</td><td class="py-1.5 pr-2 font-sans">B+ (Good)</td><td class="py-1.5 text-right font-bold">7</td></tr>
+                <tr><td class="py-1.5 pr-2">25 – 27</td><td class="py-1.5 pr-2">50–54%</td><td class="py-1.5 pr-2 font-sans">B (Above Avg)</td><td class="py-1.5 text-right font-bold">6</td></tr>
+                <tr><td class="py-1.5 pr-2">22.5 – 24.5</td><td class="py-1.5 pr-2">45–49%</td><td class="py-1.5 pr-2 font-sans">C (Average)</td><td class="py-1.5 text-right font-bold">5</td></tr>
+                <tr><td class="py-1.5 pr-2">20 – 22</td><td class="py-1.5 pr-2">40–44%</td><td class="py-1.5 pr-2 font-sans">P / D (Pass)</td><td class="py-1.5 text-right font-bold">4</td></tr>
+                <tr><td class="py-1.5 pr-2">&lt; 20 or &lt; 10 head</td><td class="py-1.5 pr-2">&lt; 40%</td><td class="py-1.5 pr-2 font-sans text-[var(--error)]">F (Fail)</td><td class="py-1.5 text-right font-bold text-[var(--error)]">0</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)]">
+            Note: Verify whether AGC Autonomous uses 90% (45/50, SPPU NEP 2024) or 80% (40/50) as the O-grade cutoff.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    const SUBJECTS = [
+      {
+        id: 'subj-c',
+        name: 'C Programming',
+        totalMarks: 100,
+        credits: 4,
+        extMode: 'EXT Theory + EXT Practical',
+        teacher: 'Ms. Suvarna Shitole',
+        hasGap: false,
+        note: '100% clear structure. All 25/25 Theory INT completed (5m written assignment done ✅). Lab book checked: 27/50 → 8.1/15 (~8/15) ✅.',
+        tracks: [
+          {
+            code: 'CA-111-TH',
+            label: 'Theory (50m)',
+            intSegs: [
+              { label: 'CE-I (29 Oct)', marks: 10, status: 'done' },
+              { label: 'Int Written (17 Dec)', marks: 10, status: 'done' },
+              { label: 'Written Asgn (Done)', marks: 5, status: 'done' }
+            ],
+            extSegs: [{ label: 'EXT Theory SEE (TBA)', marks: 25, status: 'tba' }]
+          },
+          {
+            code: 'CA-112-PR',
+            label: 'Practical (50m)',
+            intSegs: [
+              { label: 'Lab Book: 27/50 → 8/15 (Done)', marks: 15, status: 'done' },
+              { label: 'Online MCQ (1 Jan)', marks: 10, status: 'scheduled' }
+            ],
+            extSegs: [{ label: 'EXT Practical (4 Jan)', marks: 25, status: 'scheduled' }]
+          }
+        ]
+      },
+      {
+        id: 'subj-elc',
+        name: 'Digital Electronics',
+        totalMarks: 100,
+        credits: 4,
+        extMode: 'EXT Theory + EXT Practical',
+        teacher: 'Prof. Vikram Gavhane',
+        hasGap: false,
+        note: '100% clear structure. All 25/25 Theory INT completed (5m written assignment done ✅) & all 8 practicals signed C (~12/15) ✅. Batch B2 External Practical is Wed 6 Jan (1:30–4:30 PM).',
+        tracks: [
+          {
+            code: 'ELC-113-TH',
+            label: 'Theory (50m)',
+            intSegs: [
+              { label: 'CE-I (28 Oct)', marks: 10, status: 'done' },
+              { label: 'Int Written (18 Dec)', marks: 10, status: 'done' },
+              { label: 'Written Asgn (Done)', marks: 5, status: 'done' }
+            ],
+            extSegs: [{ label: 'EXT Theory SEE (TBA)', marks: 25, status: 'tba' }]
+          },
+          {
+            code: 'ELC-114-PR',
+            label: 'Practical (50m)',
+            intSegs: [
+              { label: 'Lab Book: All 8 C (~12/15, Done)', marks: 15, status: 'done' },
+              { label: 'Online MCQ (2 Jan)', marks: 10, status: 'scheduled' }
+            ],
+            extSegs: [{ label: 'EXT Practical (6 Jan · 1:30 PM)', marks: 25, status: 'scheduled' }]
+          }
+        ]
+      },
+      {
+        id: 'subj-math',
+        name: 'Graph Theory (Mathematics)',
+        totalMarks: 100,
+        credits: 4,
+        extMode: 'EXT Theory + EXT Practical',
+        teacher: 'Prof. Akshay Shelke',
+        hasGap: false,
+        note: '100% clear structure. 5m Theory assignment confirmed. Lab book checked: 27/45 → 9.0/15 (A8=5/5, A9=4/5 ✅).',
+        tracks: [
+          {
+            code: 'MTC-111-TH',
+            label: 'Theory (50m)',
+            intSegs: [
+              { label: 'CE-I (27 Oct)', marks: 10, status: 'done' },
+              { label: 'Int Written (18 Dec)', marks: 10, status: 'done' },
+              { label: 'Written Asgn (Confirmed)', marks: 5, status: 'scheduled' }
+            ],
+            extSegs: [{ label: 'EXT Theory SEE (TBA)', marks: 25, status: 'tba' }]
+          },
+          {
+            code: 'MTC-112-PR',
+            label: 'Practical (50m)',
+            intSegs: [
+              { label: 'Lab Book: 27/45 → 9/15 (Done)', marks: 15, status: 'done' },
+              { label: 'Online MCQ (1 Jan)', marks: 10, status: 'scheduled' }
+            ],
+            extSegs: [{ label: 'EXT Practical (9 Jan)', marks: 25, status: 'scheduled' }]
+          }
+        ]
+      },
+      {
+        id: 'subj-web',
+        name: 'Basics of Web Designing',
+        totalMarks: 50,
+        credits: 2,
+        extMode: 'EXT Practical ONLY (No EXT Theory)',
+        teacher: 'Ms. Rutuja Wable',
+        hasGap: false,
+        note: 'All 25/25 INT completed (CE-I + Written + 12-program Written Assignment submitted ✅). Lab workbook all 8 checked (26/40 · A7=3, A8=4 ✅ — mandatory journal for 7 Jan EXT Practical, not counted in INT).',
+        tracks: [
+          {
+            code: 'SEC-101-CA',
+            label: 'Hybrid SEC (50m)',
+            intSegs: [
+              { label: 'CE-I (28 Oct)', marks: 10, status: 'done' },
+              { label: 'Int Written (17 Dec)', marks: 10, status: 'done' },
+              { label: '12 Prog Written Asgn (Done)', marks: 5, status: 'done' }
+            ],
+            extSegs: [{ label: 'EXT Practical (7 Jan · 1:30 PM)', marks: 25, status: 'scheduled' }]
+          }
+        ]
+      },
+      {
+        id: 'subj-eng',
+        name: 'English — Language & Literature I',
+        totalMarks: 50,
+        credits: 2,
+        extMode: 'EXT Theory ONLY',
+        teacher: 'Prof. Sudhakar Ahire',
+        hasGap: true,
+        gapMarks: 15,
+        gapText: 'HIGH PRIORITY (15m INT): Only the 10m internal written test (16 Dec) happened — no CE-I yet. Ask Prof. Ahire ASAP how the remaining 15m CA will be graded.',
+        note: 'Only 10/25 INT done so far. 15m teacher CA missing/unconfirmed.',
+        tracks: [
+          {
+            code: 'AEC-101-ENG',
+            label: 'Theory (50m)',
+            intSegs: [
+              { label: 'Int Written (16 Dec)', marks: 10, status: 'done' },
+              { label: '? 15m CA Missing', marks: 15, status: 'missing' }
+            ],
+            extSegs: [{ label: 'EXT Theory SEE (TBA)', marks: 25, status: 'tba' }]
+          }
+        ]
+      },
+      {
+        id: 'subj-evs',
+        name: 'Environmental Science (EVS)',
+        totalMarks: 50,
+        credits: 2,
+        extMode: 'EXT Theory ONLY',
+        teacher: 'EVS Faculty',
+        hasGap: true,
+        gapMarks: 15,
+        gapText: 'Confirm weight of 24 Oct EVS Assignment: You already submitted it — confirm if it was worth all 15m (making INT 25/25 complete) or only 5–10m.',
+        note: 'Written test (10m) + 24 Oct Assignment both done — just confirm assignment weight.',
+        tracks: [
+          {
+            code: 'VEC-101-SCI',
+            label: 'Theory (50m)',
+            intSegs: [
+              { label: 'Int Written (19 Dec)', marks: 10, status: 'done' },
+              { label: '? 24 Oct Asgn (15m?)', marks: 15, status: 'missing' }
+            ],
+            extSegs: [{ label: 'EXT Theory SEE (TBA)', marks: 25, status: 'tba' }]
+          }
+        ]
+      },
+      {
+        id: 'subj-oe',
+        name: 'History of Indian Journalism (OE)',
+        totalMarks: 50,
+        credits: 2,
+        extMode: 'EXT Theory ONLY',
+        teacher: 'Mass Comm / OE Faculty',
+        hasGap: true,
+        gapMarks: 15,
+        gapText: 'HIGH PRIORITY (15m INT): Only the 10m written test (16 Dec) is done — no CE-I or assignment yet. Ask your OE teacher ASAP for the remaining 15m CA.',
+        note: 'Only 10/25 INT accounted for — check with OE teacher immediately.',
+        tracks: [
+          {
+            code: 'OE-112-MC',
+            label: 'Theory (50m)',
+            intSegs: [
+              { label: 'Int Written (16 Dec)', marks: 10, status: 'done' },
+              { label: '? 15m CA Missing', marks: 15, status: 'missing' }
+            ],
+            extSegs: [{ label: 'EXT Theory SEE (TBA)', marks: 25, status: 'tba' }]
+          }
+        ]
+      },
+      {
+        id: 'subj-iks',
+        name: 'Indian Knowledge System (BORI)',
+        totalMarks: 50,
+        credits: 2,
+        extMode: 'BORI Online (Confirm if EXT Included)',
+        teacher: 'IKS Coordinator / BORI',
+        hasGap: true,
+        gapMarks: 25,
+        gapText: 'Confirm BORI 99/100 Coverage: You scored 99/100 (Rank #3)! Confirm (1) if BORI auto-syncs your marks or you must submit the PDF, and (2) whether 99/100 covers all 50m (INT + EXT) or only 25m INT.',
+        note: '99/100 earned on Bharat Vidya (25 Dec). Confirm whether AGC skips college External exam.',
+        tracks: [
+          {
+            code: 'GEN-100-IKS',
+            label: 'Online / Theory (50m)',
+            intSegs: [{ label: 'BORI 99/100 → 25 INT', marks: 25, status: 'done' }],
+            extSegs: [{ label: '? BORI Covers EXT or SEE?', marks: 25, status: 'missing' }]
+          }
+        ]
+      }
+    ];
+
+    // SECTION 3: 3 OFFICIAL 10-POINT GRADING SYSTEMS
+    const GRADE_SYSTEMS = {
+      A: {
+        id: 'A',
+        label: 'System A',
+        name: 'SPPU NEP 2024 Standard',
+        shortRule: '90=O · 75=A+ · 60=A',
+        whereUsed: 'Official SPPU 2024 NEP Pattern (default used above)',
+        bands: [
+          { min: 45,   m50: '45 – 50',     pct: '90 – 100%', grade: 'O',  gp: 10, desc: 'Outstanding' },
+          { min: 37.5, m50: '37.5 – 44.5', pct: '75 – 89%',  grade: 'A+', gp: 9,  desc: 'Excellent' },
+          { min: 30,   m50: '30 – 37',     pct: '60 – 74%',  grade: 'A',  gp: 8,  desc: 'Very Good' },
+          { min: 27.5, m50: '27.5 – 29.5', pct: '55 – 59%',  grade: 'B+', gp: 7,  desc: 'Good' },
+          { min: 25,   m50: '25 – 27',     pct: '50 – 54%',  grade: 'B',  gp: 6,  desc: 'Above Average' },
+          { min: 22.5, m50: '22.5 – 24.5', pct: '45 – 49%',  grade: 'C',  gp: 5,  desc: 'Average' },
+          { min: 20,   m50: '20 – 22',     pct: '40 – 44%',  grade: 'P',  gp: 4,  desc: 'Pass' },
+          { min: 0,    m50: '< 20',        pct: '< 40%',     grade: 'F',  gp: 0,  desc: 'Fail' }
+        ]
+      },
+      B: {
+        id: 'B',
+        label: 'System B',
+        name: 'SPPU Autonomous / CBCS Classic',
+        shortRule: '80=O · 70=A+ · 60=A',
+        whereUsed: 'Very common in Pune Autonomous colleges (highest SGPA yield)',
+        bands: [
+          { min: 40,   m50: '40 – 50',     pct: '80 – 100%', grade: 'O',  gp: 10, desc: 'Outstanding' },
+          { min: 35,   m50: '35 – 39.5',   pct: '70 – 79%',  grade: 'A+', gp: 9,  desc: 'Excellent' },
+          { min: 30,   m50: '30 – 34.5',   pct: '60 – 69%',  grade: 'A',  gp: 8,  desc: 'Very Good' },
+          { min: 27.5, m50: '27.5 – 29.5', pct: '55 – 59%',  grade: 'B+', gp: 7,  desc: 'Good' },
+          { min: 25,   m50: '25 – 27',     pct: '50 – 54%',  grade: 'B',  gp: 6,  desc: 'Above Average' },
+          { min: 22.5, m50: '22.5 – 24.5', pct: '45 – 49%',  grade: 'C',  gp: 5,  desc: 'Average' },
+          { min: 20,   m50: '20 – 22',     pct: '40 – 44%',  grade: 'P',  gp: 4,  desc: 'Pass' },
+          { min: 0,    m50: '< 20',        pct: '< 40%',     grade: 'F',  gp: 0,  desc: 'Fail' }
+        ]
+      },
+      C: {
+        id: 'C',
+        label: 'System C',
+        name: 'Strict 10%-Step UGC Scale',
+        shortRule: '90=O · 80=A+ · 70=A · 60=B+',
+        whereUsed: 'Strict linear 10% bracket system (tougher A / A+ borders)',
+        bands: [
+          { min: 45,   m50: '45 – 50',     pct: '90 – 100%', grade: 'O',  gp: 10, desc: 'Outstanding' },
+          { min: 40,   m50: '40 – 44.5',   pct: '80 – 89%',  grade: 'A+', gp: 9,  desc: 'Excellent' },
+          { min: 35,   m50: '35 – 39.5',   pct: '70 – 79%',  grade: 'A',  gp: 8,  desc: 'Very Good' },
+          { min: 30,   m50: '30 – 34.5',   pct: '60 – 69%',  grade: 'B+', gp: 7,  desc: 'Good' },
+          { min: 25,   m50: '25 – 29.5',   pct: '50 – 59%',  grade: 'B',  gp: 6,  desc: 'Above Average' },
+          { min: 22.5, m50: '22.5 – 24.5', pct: '45 – 49%',  grade: 'C',  gp: 5,  desc: 'Average' },
+          { min: 20,   m50: '20 – 22',     pct: '40 – 44%',  grade: 'P',  gp: 4,  desc: 'Pass' },
+          { min: 0,    m50: '< 20',        pct: '< 40%',     grade: 'F',  gp: 0,  desc: 'Fail' }
+        ]
+      }
+    };
+
+    // SECTION 2: 4 READ-ONLY SGPA SIMULATIONS (FIXED MARKS PER COURSE; GRADES COMPUTED FROM SELECTED SYSTEM)
+    const SIM_META = [
+      {
+        key: 's1',
+        num: 'SIM 1',
+        title: 'Current Autopilot',
+        subtitle: 'No proper study (current pace)',
+        color: 'var(--muted-foreground)',
+        borderClass: 'border-[var(--border)]',
+        desc: 'Exactly how you are performing right now without studying properly: ~17/25 EXT Theory, ~19/25 EXT Practical, 3–4/5 remaining labs.'
+      },
+      {
+        key: 's2',
+        num: 'SIM 2',
+        title: 'Light Study Lift',
+        subtitle: 'Same base + modest study boost',
+        color: 'var(--chart-1)',
+        borderClass: 'border-[var(--chart-1)]',
+        desc: 'Modest revision lifts Theory EXT by +2m (19/25), Web PR to 21/25, C/Graph labs to 4/5, and upcoming Eng/OE CA to 12/15.'
+      },
+      {
+        key: 's3',
+        num: 'SIM 3',
+        title: 'Strategic Border-Sniper',
+        subtitle: 'Focused study on grade cutoffs',
+        color: 'var(--primary)',
+        borderClass: 'border-2 border-[var(--primary)]',
+        desc: 'Smart, high-ROI study: hit 21/25 in all External Theories + 23/25 in Electronics PR and 22/25 in C/Graph/Web Practicals.'
+      },
+      {
+        key: 's4',
+        num: 'SIM 4',
+        title: 'Full Lock-In Ceiling',
+        subtitle: 'All-in from 27 Dec to SEE',
+        color: 'var(--success)',
+        borderClass: 'border-[var(--success)]',
+        desc: 'True realistic ceiling from today’s locked marks: 5/5 remaining C/Graph labs + 10/10 MCQs + 23–24/25 on practicals & SEE + 14/15 Eng/OE CA.'
+      }
+    ];
+
+    const SIM_MARKS = [
+      { code: 'GEN-100-IKS', name: 'Indian Knowledge System',      base: 'BORI 99/100 (Locked)',        s1: 49.5, s2: 49.5, s3: 49.5, s4: 49.5 },
+      { code: 'ELC-114-PR',  name: 'Digital Electronics Practical', base: 'All 8 C (~12/15) + MCQ',      s1: 40.5, s2: 43.0, s3: 45.0, s4: 46.0 },
+      { code: 'CA-112-PR',   name: 'C Programming Practical',       base: 'Lab 27/50 (8/15) + MCQ',      s1: 36.5, s2: 39.0, s3: 40.0, s4: 42.0 },
+      { code: 'MTC-112-PR',  name: 'Graph Theory Practical',        base: 'Lab 27/45 (9/15) + MCQ',      s1: 37.5, s2: 39.0, s3: 41.0, s4: 43.0 },
+      { code: 'AEC-101-ENG', name: 'English Literature & Lang I',   base: 'Int 7 + 15m CA still open!',  s1: 34.0, s2: 38.0, s3: 41.0, s4: 45.0 },
+      { code: 'OE-112-MC',   name: 'History of Indian Journalism',  base: 'Int 7 + 15m CA still open!',  s1: 34.0, s2: 38.0, s3: 41.0, s4: 45.0 },
+      { code: 'VEC-101-SCI', name: 'Environmental Science',         base: 'Int 7 + 24 Oct Asgn',         s1: 36.0, s2: 38.0, s3: 40.0, s4: 44.0 },
+      { code: 'SEC-101-CA',  name: 'Basics of Web Designing',       base: '17/25 INT Done + 7 Jan PR',   s1: 36.0, s2: 38.0, s3: 39.0, s4: 41.0 },
+      { code: 'CA-111-TH',   name: 'C Programming Theory',          base: 'CE-I 6 + Int 7 + Asgn (5m)',  s1: 34.0, s2: 36.5, s3: 39.0, s4: 42.0 },
+      { code: 'ELC-113-TH',  name: 'Digital Electronics Theory',    base: 'CE-I 6 + Int 7 + Asgn (5m)',  s1: 34.0, s2: 36.5, s3: 39.0, s4: 42.0 },
+      { code: 'MTC-111-TH',  name: 'Graph Theory Theory',           base: 'CE-I 6 + Int 7 + Asgn (5m)',  s1: 34.0, s2: 36.5, s3: 39.0, s4: 42.0 }
+    ];
+
+    const MISSING_ITEMS = [
+      {
+        id: 'gap-oe',
+        priority: 'HIGH',
+        course: 'OE-112-MC · History of Indian Journalism (50m)',
+        marks: 15,
+        who: 'Mass Comm / OE Teacher',
+        question: 'Only the 10-mark written test (16 Dec) has happened. Where do the remaining 15 marks of Internal CA come from (assignment, MCQ, or presentation)?',
+        why: 'Biggest real unknown — 15 marks is 30% of the course and needed to clear INT comfortably above 10/25.'
+      },
+      {
+        id: 'gap-eng',
+        priority: 'HIGH',
+        course: 'AEC-101-ENG · English (50m)',
+        marks: 15,
+        who: 'Prof. Sudhakar Ahire',
+        question: 'Only the 10-mark written internal test (16 Dec) has happened — no CE-I yet. Where do the remaining 15 marks of Internal CA come from?',
+        why: '30% of your English course grade — needed to clear Internal (≥ 10/25) comfortably and protect your SGPA.'
+      },
+      {
+        id: 'gap-iks',
+        priority: 'MEDIUM',
+        course: 'GEN-100-IKS · Indian Knowledge System (50m)',
+        marks: 25,
+        who: 'College IKS Coordinator / Class Group',
+        question: 'Does the Bharat Vidya BORI score (99/100) count for all 50 marks (INT + EXT), or is there still a 25-mark college External paper? Also, do we need to upload the certificate PDF?',
+        why: 'If BORI covers all 50 marks, you already have a locked-in O grade (10 GP) and zero exam study needed!'
+      },
+      {
+        id: 'gap-evs',
+        priority: 'LOW',
+        course: 'VEC-101-SCI · Environmental Science (50m)',
+        marks: 15,
+        who: 'EVS Teacher',
+        question: 'Was the 24 Oct EVS Assignment worth the full 15 marks (completing 25/25 INT), or is there another 5–10 mark quiz/activity left?',
+        why: 'You already submitted the assignment — just verify no second mode is pending.'
+      }
+    ];
+
+    const TIMELINE = [
+      {
+        date: '27 – 31 Dec 2026',
+        day: 'Sun – Thu (5 Days)',
+        badge: 'PREP WINDOW',
+        tone: 'var(--warning)',
+        items: [
+          'Complete Lab Workbooks (15m each): C Programming A5–A10, Graph Theory A5–A9 (Digital Electronics all 8 already C ✅)',
+          'Complete 5m Written Assignment: Graph Theory only (Web Design, C Programming & Electronics assignments all completed ✅)',
+          'Revise workbook concepts for Jan 1–2 online MCQs (10m each)'
+        ],
+        marks: 'Prep for 180m'
+      },
+      {
+        date: '1 Jan 2027',
+        day: 'Friday',
+        badge: 'INTERNAL PRACTICAL',
+        tone: 'var(--chart-1)',
+        items: [
+          'C Programming (CA-112-PR): Online MCQ (10m) + Lab Book Submission (15m)',
+          'Graph Theory (MTC-112-PR): Online MCQ (10m) + Lab Book Submission (15m)'
+        ],
+        marks: '50 Marks'
+      },
+      {
+        date: '2 Jan 2027',
+        day: 'Saturday',
+        badge: 'INTERNAL PRACTICAL',
+        tone: 'var(--chart-1)',
+        items: ['Digital Electronics (ELC-114-PR): Online MCQ (10m) + Lab Book Submission (15m)'],
+        marks: '25 Marks'
+      },
+      {
+        date: '4 Jan 2027',
+        day: 'Monday · 1:30 – 4:30 PM (B2)',
+        badge: 'EXTERNAL PRACTICAL',
+        tone: 'var(--primary)',
+        items: ['C Programming External Practical (CS-112-PR · 3 hrs · Report by 1:15 PM · ID Card & Journal compulsory)'],
+        marks: '25 Marks'
+      },
+      {
+        date: '6 Jan 2027',
+        day: 'Wednesday · 1:30 – 4:30 PM (B2)',
+        badge: 'EXTERNAL PRACTICAL',
+        tone: 'var(--primary)',
+        items: ['Digital Electronics External Practical (ELC-114-PR · 3 hrs · Report by 1:15 PM · Note: Tue 5 Jan is FREE for B2!)'],
+        marks: '25 Marks'
+      },
+      {
+        date: '7 Jan 2027',
+        day: 'Thursday · 1:30 – 4:30 PM (B2)',
+        badge: 'EXTERNAL PRACTICAL',
+        tone: 'var(--primary)',
+        items: ['Basics of Web Designing External Practical (SEC-101-CA · 3 hrs · Report by 1:15 PM · incl. Lab Book /5)'],
+        marks: '25 Marks'
+      },
+      {
+        date: '9 Jan 2027',
+        day: 'Saturday · 10:00 AM – 1:00 PM (B1, B2)',
+        badge: 'EXTERNAL PRACTICAL',
+        tone: 'var(--primary)',
+        items: ['Graph Theory External Practical (MTC-112-PR · 3 hrs · Morning slot! Report by 9:45 AM)'],
+        marks: '25 Marks'
+      },
+      {
+        date: 'Mid / Late Jan 2027',
+        day: 'Dates TBA',
+        badge: 'EXTERNAL THEORY SEE',
+        tone: 'var(--chart-2)',
+        items: [
+          'Written Theory Exams (25m each): C Programming, Digital Electronics, Graph Theory, English, EVS, Indian Journalism (+ IKS only if BORI doesn’t cover EXT). NO Web Design theory paper!'
+        ],
+        marks: '150–175 Marks'
+      }
+    ];
+
+    let currentFilter = 'all';
+    let selectedSystem = 'A';
+    const expandedIds = new Set();
+    const checkedGaps = new Set();
+
+    function evalGrade(marks, sysId) {
+      const bands = GRADE_SYSTEMS[sysId].bands;
+      for (let i = 0; i < bands.length; i++) {
+        if (marks >= bands[i].min) return bands[i];
+      }
+      return bands[bands.length - 1];
+    }
+
+    function computeSimSummary(simKey, sysId) {
+      let totalMarks = 0;
+      let totalGP = 0;
+      const counts = { 'O': 0, 'A+': 0, 'A': 0, 'B+': 0, 'B': 0, 'C': 0, 'P': 0, 'F': 0 };
+      SIM_MARKS.forEach(c => {
+        const m = c[simKey];
+        const g = evalGrade(m, sysId);
+        totalMarks += m;
+        totalGP += g.gp;
+        counts[g.grade] = (counts[g.grade] || 0) + 1;
+      });
+      const sgpa = (totalGP / 11).toFixed(2);
+      const pct = ((totalMarks / 550) * 100).toFixed(1) + '%';
+      const spread = ['O', 'A+', 'A', 'B+', 'B', 'C', 'P', 'F']
+        .filter(k => counts[k] > 0)
+        .map(k => `${counts[k]} ${k}`)
+        .join(' · ');
+      return {
+        sgpa,
+        gp: `${totalGP} / 110`,
+        marks: `${(Math.round(totalMarks * 10) / 10).toFixed(1)} / 550`,
+        pct,
+        spread
+      };
+    }
+
+    function statusColor(status) {
+      if (status === 'done') return 'var(--success)';
+      if (status === 'scheduled') return 'var(--chart-1)';
+      if (status === 'tba') return 'var(--chart-2)';
+      return 'var(--warning)';
+    }
+
+    function gradePillClass(letter) {
+      if (letter === 'O') return 'pill-success';
+      if (letter === 'A+') return 'pill-primary';
+      if (letter === 'A') return 'bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]';
+      if (letter === 'F') return 'pill-error';
+      return 'pill-warning';
+    }
+
+    function renderBar(segs) {
+      return segs.map(s => {
+        const pct = (s.marks / 25) * 100;
+        const hatch = s.status === 'missing' ? 'hatch-missing' : '';
+        return `
+          <div style="width:${pct}%; background-color:${statusColor(s.status)};"
+               class="seg ${hatch} h-full flex items-center justify-center px-1 text-xs font-mono font-semibold text-[var(--primary-foreground)] border-r border-[var(--background)] last:border-r-0 overflow-hidden whitespace-nowrap"
+               title="${s.label}: ${s.marks} marks">
+            ${s.marks >= 10 ? s.marks + 'm' : s.marks}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderSubjectCard(s) {
+      const isOpen = expandedIds.has(s.id);
+      const is100 = s.totalMarks === 100;
+      const allSegs = s.tracks.flatMap(t => [
+        ...t.intSegs.map(x => ({ ...x, code: t.code, head: 'INT' })),
+        ...t.extSegs.map(x => ({ ...x, code: t.code, head: 'EXT' }))
+      ]);
+
+      return `
+        <div class="bg-[var(--card)] border ${s.hasGap ? 'border-[var(--warning)]' : 'border-[var(--border)]'} rounded-xl overflow-hidden">
+          <button onclick="toggleSubject('${s.id}')" class="w-full text-left p-4 hover-subtle transition cursor-pointer">
+            <div class="flex flex-col gap-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-2 min-w-0">
+                  <span class="font-mono text-xs font-bold px-2 py-0.5 rounded ${is100 ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]'}">
+                    ${s.totalMarks} MARKS · ${s.credits} CR
+                  </span>
+                  <span class="text-sm sm:text-base font-bold">${s.name}</span>
+                  ${s.hasGap
+                    ? `<span class="text-xs px-2 py-0.5 rounded font-semibold pill-warning">? ${s.gapMarks}m to confirm</span>`
+                    : `<span class="text-xs px-2 py-0.5 rounded font-semibold pill-success">100% Clear</span>`}
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="text-xs px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)] font-medium">
+                    ${s.extMode}
+                  </span>
+                  <span class="text-xs text-[var(--muted-foreground)]">${isOpen ? '▲' : '▼'}</span>
+                </div>
+              </div>
+
+              <div class="space-y-2">
+                ${s.tracks.map(t => `
+                  <div class="grid grid-cols-1 md:grid-cols-12 gap-2 items-center">
+                    <div class="md:col-span-3 flex items-center gap-2 min-w-0">
+                      <span class="font-mono text-xs px-1.5 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] shrink-0">${t.code}</span>
+                      <span class="text-xs text-[var(--muted-foreground)] truncate">${t.label}</span>
+                    </div>
+                    <div class="md:col-span-9 grid grid-cols-1 sm:grid-cols-2 gap-2">
+                      <div class="flex items-center gap-2">
+                        <span class="text-xs font-mono text-[var(--muted-foreground)] w-8 shrink-0">INT</span>
+                        <div class="flex-1 h-6 rounded-md overflow-hidden flex bg-[var(--background)] border border-[var(--border)]">
+                          ${renderBar(t.intSegs)}
+                        </div>
+                      </div>
+                      <div class="flex items-center gap-2">
+                        <span class="text-xs font-mono text-[var(--muted-foreground)] w-8 shrink-0">EXT</span>
+                        <div class="flex-1 h-6 rounded-md overflow-hidden flex bg-[var(--background)] border border-[var(--border)]">
+                          ${renderBar(t.extSegs)}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </button>
+
+          ${isOpen ? `
+            <div class="px-4 pb-4 pt-3 border-t border-[var(--border)] surface-subtle space-y-2.5">
+              <div class="flex flex-wrap gap-2">
+                ${allSegs.map(x => `
+                  <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[var(--card)] border border-[var(--border)] text-xs">
+                    <span class="w-2.5 h-2.5 rounded-sm ${x.status === 'missing' ? 'hatch-missing' : ''}" style="background-color:${statusColor(x.status)}"></span>
+                    <span class="font-mono text-[var(--muted-foreground)]">${x.code} ${x.head}</span>
+                    <span class="font-medium">${x.label}</span>
+                    <span class="font-mono font-bold">${x.marks}m</span>
+                  </div>
+                `).join('')}
+              </div>
+              <p class="text-xs text-[var(--muted-foreground)]"><strong class="text-[var(--foreground)]">Faculty:</strong> ${s.teacher} · ${s.note}</p>
+              ${s.gapText ? `
+                <div class="p-2.5 rounded-lg border box-warning text-xs text-[var(--foreground)]">
+                  <strong class="text-[var(--warning)]">Action to Clarify:</strong> ${s.gapText}
+                </div>
+              ` : ''}
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function renderSubjects() {
+      const list100 = SUBJECTS.filter(s => s.totalMarks === 100 && (currentFilter === 'all' || currentFilter === '100' || (currentFilter === 'gaps' && s.hasGap)));
+      const list50 = SUBJECTS.filter(s => s.totalMarks === 50 && (currentFilter === 'all' || currentFilter === '50' || (currentFilter === 'gaps' && s.hasGap)));
+
+      document.getElementById('sec-100').classList.toggle('hidden', list100.length === 0);
+      document.getElementById('sec-50').classList.toggle('hidden', list50.length === 0);
+
+      document.getElementById('list-100').innerHTML = list100.map(renderSubjectCard).join('');
+      document.getElementById('list-50').innerHTML = list50.map(renderSubjectCard).join('');
+    }
+
+    function renderSGPA() {
+      const sys = GRADE_SYSTEMS[selectedSystem];
+      const computed = SIM_META.map(meta => ({ ...meta, ...computeSimSummary(meta.key, selectedSystem) }));
+
+      // Update headers & ladder title
+      document.getElementById('sim-ladder-title').textContent =
+        `SGPA Progression Across the 4 Simulations — ${sys.label} (${sys.name}: ${sys.shortRule})`;
+      const gainMin = (parseFloat(computed[1].sgpa) - parseFloat(computed[0].sgpa)).toFixed(2);
+      const gainMax = (parseFloat(computed[3].sgpa) - parseFloat(computed[0].sgpa)).toFixed(2);
+      document.getElementById('sim-ladder-upside').innerHTML =
+        `Upside from studying properly: <strong class="text-[var(--success)]">+${gainMin} to +${gainMax} SGPA</strong>`;
+      document.getElementById('matrix-scale-badge').textContent = `Using ${sys.label} (${sys.shortRule})`;
+      document.getElementById('hdr-s1').textContent = computed[0].sgpa;
+      document.getElementById('hdr-s2').textContent = computed[1].sgpa;
+      document.getElementById('hdr-s3').textContent = computed[2].sgpa;
+      document.getElementById('hdr-s4').textContent = computed[3].sgpa;
+
+      // 1. 4 Simulation Cards
+      document.getElementById('sim-cards').innerHTML = computed.map(s => `
+        <div class="bg-[var(--card)] border ${s.borderClass} rounded-xl p-4 flex flex-col justify-between gap-2.5">
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <span class="font-mono font-bold px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border)]">${s.num}</span>
+              <span class="font-mono text-[var(--muted-foreground)]">${s.pct}</span>
+            </div>
+            <div>
+              <div class="text-sm font-bold">${s.title}</div>
+              <div class="text-xs text-[var(--muted-foreground)]">${s.subtitle}</div>
+            </div>
+            <div class="flex items-baseline gap-1.5 pt-1">
+              <span class="text-3xl font-extrabold font-mono tabular-nums" style="color:${s.color === 'var(--muted-foreground)' ? 'var(--foreground)' : s.color}">${s.sgpa}</span>
+              <span class="text-xs font-mono text-[var(--muted-foreground)]">SGPA</span>
+            </div>
+            <div class="text-xs font-mono font-semibold">${s.spread}</div>
+            <div class="text-xs font-mono text-[var(--muted-foreground)]">${s.marks} · ${s.gp} GP</div>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] pt-2 border-t border-[var(--border)]">${s.desc}</p>
+        </div>
+      `).join('');
+
+      // 2. Visual SGPA Bars (mapped 7.0 -> 10.0)
+      document.getElementById('sim-bars').innerHTML = computed.map(s => {
+        const val = parseFloat(s.sgpa);
+        const pctWidth = Math.max(10, Math.min(100, ((val - 7.0) / 3.0) * 100));
+        return `
+          <div class="grid grid-cols-12 gap-2 items-center text-xs">
+            <div class="col-span-4 sm:col-span-3 font-semibold truncate">${s.num} · ${s.title}</div>
+            <div class="col-span-6 sm:col-span-7 h-5 rounded-md bg-[var(--background)] border border-[var(--border)] overflow-hidden">
+              <div style="width:${pctWidth.toFixed(1)}%; background-color:${s.color === 'var(--muted-foreground)' ? 'var(--chart-2)' : s.color};"
+                   class="h-full flex items-center justify-end pr-2 font-mono font-bold text-[var(--primary-foreground)]">
+                ${s.sgpa}
+              </div>
+            </div>
+            <div class="col-span-2 text-right font-mono text-[var(--muted-foreground)]">${s.pct}</div>
+          </div>
+        `;
+      }).join('');
+
+      // 3. 11-Course Comparison Matrix
+      const cell = (marks) => {
+        const g = evalGrade(marks, selectedSystem);
+        return `
+          <td class="py-2 px-3 text-center whitespace-nowrap">
+            <div class="font-mono font-semibold">${marks.toFixed(1)}</div>
+            <span class="inline-block mt-0.5 px-1.5 py-0.5 rounded font-mono text-xs font-bold ${gradePillClass(g.grade)}">${g.grade} (${g.gp})</span>
+          </td>
+        `;
+      };
+
+      document.getElementById('sgpa-projection-rows').innerHTML = SIM_MARKS.map(c => `
+        <tr class="hover-subtle">
+          <td class="py-2 px-3 whitespace-nowrap">
+            <div class="font-mono font-semibold text-xs">${c.code}</div>
+            <div class="text-[var(--muted-foreground)]">${c.name}</div>
+          </td>
+          <td class="py-2 px-3 text-[var(--muted-foreground)]">${c.base}</td>
+          ${cell(c.s1)}
+          ${cell(c.s2)}
+          ${cell(c.s3)}
+          ${cell(c.s4)}
+        </tr>
+      `).join('');
+
+      renderNextTargets();
+      renderGradeSystems();
+    }
+
+    function getBandMin(sysId, gradeLetter) {
+      const band = GRADE_SYSTEMS[sysId].bands.find(b => b.grade === gradeLetter);
+      return band ? band.min : 999;
+    }
+
+    function renderNextTargets() {
+      const sys = GRADE_SYSTEMS[selectedSystem];
+      const minA  = getBandMin(selectedSystem, 'A');
+      const minAp = getBandMin(selectedSystem, 'A+');
+      const minO  = getBandMin(selectedSystem, 'O');
+
+      document.getElementById('targets-scale-pill').textContent = `✓ Confirmed: ${sys.name} (${sys.shortRule})`;
+
+      const need25 = (intBase, target50) => {
+        const raw = Math.ceil(target50 - intBase);
+        if (raw > 25) return null;
+        return Math.max(10, raw);
+      };
+      const need40 = (locked, target50) => {
+        const raw = Math.ceil(target50 - locked);
+        if (raw > 40) return null;
+        return Math.max(13, raw);
+      };
+
+      const thA  = need25(17, minA);
+      const thAp = need25(17, minAp);
+      const thO  = need25(17, minO);
+      const elcAp = need25(21.5, minAp);
+      const elcO  = need25(21.5, minO);
+      const cgAp  = need25(18, minAp);
+      const engAp = need40(7, minAp);
+      const engO  = need40(7, minO);
+
+      // 1. Magic Numbers Summary Strip
+      document.getElementById('magic-numbers-strip').innerHTML = `
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 space-y-1">
+          <div class="text-xs font-semibold text-[var(--muted-foreground)] uppercase">Jan 1–2 Online MCQs</div>
+          <div class="text-xl font-extrabold font-mono text-[var(--chart-1)]">10 <span class="text-xs font-normal text-[var(--muted-foreground)]">/ 10 target</span></div>
+          <div class="text-xs text-[var(--muted-foreground)]">Locks C INT at <strong>18/25</strong>, Graph at <strong>19/25</strong>, Elc at <strong>22/25</strong>.</div>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 space-y-1">
+          <div class="text-xs font-semibold text-[var(--muted-foreground)] uppercase">Jan 4–9 Core Practicals</div>
+          <div class="text-xl font-extrabold font-mono text-[var(--primary)]">${cgAp ?? '—'} <span class="text-xs font-normal text-[var(--muted-foreground)]">/ 25 for A+</span></div>
+          <div class="text-xs text-[var(--muted-foreground)]">C PR needs <strong>20/25</strong>, Graph <strong>19/25</strong> for A+; Elc PR (6 Jan) needs <strong>${elcAp}/25</strong> (A+) or <strong>${elcO ?? '—'}/25</strong> (O).</div>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 space-y-1">
+          <div class="text-xs font-semibold text-[var(--muted-foreground)] uppercase">Web PR + Core Theories</div>
+          <div class="text-xl font-extrabold font-mono text-[var(--primary)]">${thAp ?? '—'} <span class="text-xs font-normal text-[var(--muted-foreground)]">/ 25 for A+</span></div>
+          <div class="text-xs text-[var(--muted-foreground)]">Safe A = <strong>${thA}/25</strong>. Scoring <strong>5/5</strong> on C/Elc/Graph asgn drops A+ target by 1m${thO ? ` (O = ${thO}/25)` : ''}.</div>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--success)] rounded-xl p-3.5 space-y-1">
+          <div class="text-xs font-semibold text-[var(--success)] uppercase">English &amp; Journalism (Open!)</div>
+          <div class="text-xl font-extrabold font-mono text-[var(--success)]">${engAp ?? '—'} <span class="text-xs font-normal text-[var(--muted-foreground)]">/ 40 for A+</span></div>
+          <div class="text-xs text-[var(--muted-foreground)]">15m CA + 25m SEE still open! Need <strong>${engO ?? '—'}/40</strong> to still hit <strong>O (10)</strong>.</div>
+        </div>
+      `;
+
+      // 2. Detailed Visual Target Meters
+      const TARGET_ITEMS = [
+        {
+          code: 'ELC-114-PR',
+          title: 'Digital Electronics Practical',
+          when: '2 Jan MCQ + 6 Jan EXT Practical (1:30 PM)',
+          current: 'All 8 C (~12/15) + 9.5 MCQ → 21.5 / 25 INT',
+          maxRem: 25,
+          intBase: 21.5,
+          extraNote: 'Easiest O opportunity in your practicals (if MCQ = 10/10, O target drops by 1m).'
+        },
+        {
+          code: 'CA-112-PR',
+          title: 'C Programming Practical',
+          when: '1 Jan Online MCQ + 4 Jan EXT Practical (1:30 PM)',
+          current: 'Lab 27/50 → 8.1/15 (~8/15 Done ✅) + 10/10 MCQ → 18 / 25 INT',
+          maxRem: 25,
+          intBase: 18,
+          extraNote: 'Score 20/25 on 4 Jan (with 10/10 MCQ) to lock A+ (9)! If MCQ = 9/10, need 21/25.'
+        },
+        {
+          code: 'MTC-112-PR',
+          title: 'Graph Theory Practical',
+          when: '1 Jan Online MCQ + 9 Jan EXT Practical (10:00 AM)',
+          current: 'Lab 27/45 → 9.0/15 (A8=5, A9=4 Done ✅) + 10/10 MCQ → 19 / 25 INT',
+          maxRem: 25,
+          intBase: 19,
+          extraNote: 'Score 19/25 on 9 Jan (with 10/10 MCQ) to lock A+ (9)! If MCQ = 9/10, need 20/25.'
+        },
+        {
+          code: 'SEC-101-CA',
+          title: 'Basics of Web Designing',
+          when: '7 Jan EXT Practical (1:30 PM · Journal 26/40 Done ✅)',
+          current: 'CE-I 6 + Written 7 + 12-Prog Asgn 4 → 17 / 25 INT (All INT Done ✅)',
+          maxRem: 25,
+          intBase: 17,
+          extraNote: 'Lab book is already 100% signed (26/40 · A7=3, A8=4). Bring it as mandatory journal on 7 Jan and target 21/25!'
+        },
+        {
+          code: 'CA / ELC / MTC -TH',
+          title: '3 Core Theory Exams (C, Electronics, Graph Theory)',
+          when: '5m Written Asgn + Mid/Late Jan Theory SEE',
+          current: 'CE-I 6 + Written 7 + Asgn 4 → 17 / 25 INT each (× 3 courses = 6 Credits!)',
+          maxRem: 25,
+          intBase: 17,
+          extraNote: 'Scoring 5/5 instead of 4/5 on the pending written assignments lowers every SEE target below by 1 mark.'
+        },
+        {
+          code: 'VEC-101-SCI',
+          title: 'Environmental Science (EVS)',
+          when: 'Mid/Late Jan Theory SEE',
+          current: 'Written 7 + ~11 (24 Oct Asgn) → ~18 / 25 INT',
+          maxRem: 25,
+          intBase: 18,
+          extraNote: 'Most scoring theory paper — very realistic A+ target.'
+        },
+        {
+          code: 'ENG & OE-112-MC',
+          title: 'English & History of Indian Journalism (2 Courses)',
+          when: 'Upcoming 15m CA + Mid/Late Jan 25m SEE',
+          current: 'Only Written 7/10 locked → 40 marks (15m CA + 25m SEE) still open!',
+          maxRem: 40,
+          intBase: 7,
+          is40: true,
+          extraNote: 'Both courses still have O (10) mathematically open! Must score ≥ 3/15 in CA and ≥ 10/25 in SEE to pass.'
+        },
+        {
+          code: 'GEN-100-IKS',
+          title: 'Indian Knowledge System (BORI)',
+          when: 'Completed 25 Dec (99/100 · Rank #3)',
+          current: '49.5 / 50 already achieved — Locked O (10 GP) across ALL 3 Grade Systems ✅',
+          lockedDone: true
+        }
+      ];
+
+      document.getElementById('target-meters-list').innerHTML = TARGET_ITEMS.map(item => {
+        if (item.lockedDone) {
+          return `
+            <div class="bg-[var(--card)] border border-[var(--success)] rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-2">
+              <div class="space-y-0.5">
+                <div class="flex items-center gap-2">
+                  <span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border)]">${item.code}</span>
+                  <span class="text-sm font-bold">${item.title}</span>
+                </div>
+                <div class="text-xs text-[var(--muted-foreground)]">${item.current}</div>
+              </div>
+              <span class="px-3 py-1 rounded-lg font-mono text-xs font-bold pill-success">LOCKED O (10) · 0 MARKS NEEDED</span>
+            </div>
+          `;
+        }
+
+        const calc = item.is40 ? need40 : need25;
+        const nA  = calc(item.intBase, minA);
+        const nAp = calc(item.intBase, minAp);
+        const nO  = calc(item.intBase, minO);
+        const passMin = item.is40 ? 13 : 10;
+        const pctOf = (v) => ((v / item.maxRem) * 100).toFixed(1);
+
+        const badge = (label, val, pillCls) => val !== null
+          ? `<div class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] flex items-center gap-1.5 text-xs">
+               <span class="px-1.5 py-0.5 rounded font-mono font-bold ${pillCls}">${label}</span>
+               <span class="font-mono font-bold">${val}<span class="text-[var(--muted-foreground)] font-normal">/${item.maxRem}</span></span>
+             </div>`
+          : `<div class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] opacity-60 flex items-center gap-1.5 text-xs">
+               <span class="px-1.5 py-0.5 rounded font-mono font-bold bg-[var(--secondary)] text-[var(--muted-foreground)]">${label}</span>
+               <span class="font-mono text-[var(--muted-foreground)]">Capped</span>
+             </div>`;
+
+        return `
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-2">
+              <div class="space-y-0.5 min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border)]">${item.code}</span>
+                  <span class="text-sm font-bold">${item.title}</span>
+                  <span class="text-xs text-[var(--muted-foreground)]">· ${item.when}</span>
+                </div>
+                <div class="text-xs text-[var(--muted-foreground)]">${item.current}</div>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+                ${badge('A (8)', nA, 'bg-[var(--secondary)] text-[var(--secondary-foreground)]')}
+                ${badge('A+ (9)', nAp, 'pill-primary')}
+                ${badge('O (10)', nO, 'pill-success')}
+              </div>
+            </div>
+
+            <!-- Visual 0 to maxRem Target Meter -->
+            <div class="space-y-1">
+              <div class="relative h-4 rounded-full bg-[var(--background)] border border-[var(--border)] overflow-hidden">
+                <!-- Safe Pass Zone -->
+                <div style="left:0; width:${pctOf(passMin)}%; background-color:var(--error); opacity:0.25;" class="absolute top-0 bottom-0" title="Fail Zone (< ${passMin}/${item.maxRem})"></div>
+                ${nA !== null ? `<div style="left:${pctOf(nA)}%; right:0; background-color:var(--chart-2); opacity:0.25;" class="absolute top-0 bottom-0"></div>` : ''}
+                ${nAp !== null ? `<div style="left:${pctOf(nAp)}%; right:0; background-color:var(--primary); opacity:0.45;" class="absolute top-0 bottom-0"></div>` : ''}
+                ${nO !== null ? `<div style="left:${pctOf(nO)}%; right:0; background-color:var(--success); opacity:0.75;" class="absolute top-0 bottom-0"></div>` : ''}
+                <!-- Vertical Threshold Ticks -->
+                <div style="left:${pctOf(passMin)}%;" class="absolute top-0 bottom-0 w-0.5 bg-[var(--error)]" title="Min Pass: ${passMin}/${item.maxRem}"></div>
+                ${nA !== null ? `<div style="left:${pctOf(nA)}%;" class="absolute top-0 bottom-0 w-0.5 bg-[var(--foreground)]" title="A (8): ${nA}/${item.maxRem}"></div>` : ''}
+                ${nAp !== null ? `<div style="left:${pctOf(nAp)}%;" class="absolute top-0 bottom-0 w-1 bg-[var(--primary)]" title="A+ (9): ${nAp}/${item.maxRem}"></div>` : ''}
+                ${nO !== null ? `<div style="left:${pctOf(nO)}%;" class="absolute top-0 bottom-0 w-1 bg-[var(--success)]" title="O (10): ${nO}/${item.maxRem}"></div>` : ''}
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)] font-mono">
+                <span>0 · Pass ≥ ${passMin}</span>
+                <span>${item.extraNote}</span>
+                <span>${item.maxRem}/${item.maxRem}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderGradeSystems() {
+      const container = document.getElementById('grade-system-cards');
+      const sys = GRADE_SYSTEMS.A;
+      const sims = ['s1', 's2', 's3', 's4'].map(k => computeSimSummary(k, 'A').sgpa);
+
+      container.innerHTML = `
+        <div class="lg:col-span-7 bg-[var(--card)] border-2 border-[var(--success)] rounded-xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="font-mono text-xs font-bold px-2 py-0.5 rounded pill-success">✓ CONFIRMED OFFICIAL SCALE</span>
+              <h3 class="text-sm font-bold mt-1.5">${sys.name} (${sys.shortRule})</h3>
+            </div>
+            <span class="text-xs font-mono text-[var(--muted-foreground)]">2 Credits = 50 Marks</span>
+          </div>
+
+          <div class="overflow-x-auto rounded-lg border border-[var(--border)]">
+            <table class="w-full text-xs text-left border-collapse">
+              <thead>
+                <tr class="border-b border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)]">
+                  <th class="py-1.5 px-2.5">Marks /50</th>
+                  <th class="py-1.5 px-2.5">Percentage</th>
+                  <th class="py-1.5 px-2.5 text-center">Grade</th>
+                  <th class="py-1.5 px-2.5">Meaning</th>
+                  <th class="py-1.5 px-2.5 text-right">GP</th>
+                </tr>
+              </thead>
+              <tbody class="font-mono divide-y divide-[var(--border)]">
+                ${sys.bands.map(b => `
+                  <tr>
+                    <td class="py-1.5 px-2.5 font-semibold">${b.m50}</td>
+                    <td class="py-1.5 px-2.5 text-[var(--muted-foreground)]">${b.pct}</td>
+                    <td class="py-1.5 px-2.5 text-center">
+                      <span class="inline-block px-1.5 py-0.5 rounded font-bold ${gradePillClass(b.grade)}">${b.grade}</span>
+                    </td>
+                    <td class="py-1.5 px-2.5 font-sans text-[var(--muted-foreground)]">${b.desc}</td>
+                    <td class="py-1.5 px-2.5 text-right font-bold">${b.gp}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col justify-between gap-3">
+          <div class="space-y-3">
+            <h3 class="text-sm font-bold">Your Locked Strategy Under SPPU NEP 2024</h3>
+            <ul class="list-disc pl-4 space-y-2 text-xs text-[var(--muted-foreground)]">
+              <li><strong class="text-[var(--foreground)]">Magic A+ Cutoff = 38 / 50 (75%):</strong> In Web Design &amp; the 3 Core Theories (17/25 INT), aim strictly for <strong>21/25</strong> (or <strong>20/25</strong> if you get 5/5 on pending 5m assignments). Don’t stress over O (45) there — it’s mathematically capped.</li>
+              <li><strong class="text-[var(--foreground)]">Your 6 Real O (10 GP) Opportunities:</strong> <strong>IKS</strong> (already locked 49.5/50), <strong>Electronics PR</strong> (23/25 on 6 Jan with 10 MCQ), <strong>C PR</strong> &amp; <strong>Graph PR</strong> (if remaining lab pages hit 5/5 + 10 MCQ), plus <strong>English &amp; Journalism</strong> (40m still open!).</li>
+              <li><strong class="text-[var(--foreground)]">Zero-Backlog Rule:</strong> Keep every single INT and EXT head at <strong>≥ 10/25</strong> (confirm English &amp; Journalism 15m CA ASAP).</li>
+            </ul>
+          </div>
+          <div class="pt-2 border-t border-[var(--border)]">
+            <div class="text-xs text-[var(--muted-foreground)] mb-1.5 font-medium">Locked SGPA Outlook (Sim 1 → Sim 4):</div>
+            <div class="grid grid-cols-4 gap-1.5 font-mono text-center text-xs">
+              <div class="p-1.5 rounded bg-[var(--background)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">Sim 1</div><div class="font-bold">${sims[0]}</div></div>
+              <div class="p-1.5 rounded bg-[var(--background)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">Sim 2</div><div class="font-bold text-[var(--chart-1)]">${sims[1]}</div></div>
+              <div class="p-1.5 rounded bg-[var(--background)] border border-[var(--primary)]"><div class="text-[var(--muted-foreground)]">Sim 3</div><div class="font-bold text-[var(--primary)]">${sims[2]}</div></div>
+              <div class="p-1.5 rounded bg-[var(--background)] border border-[var(--success)]"><div class="text-[var(--muted-foreground)]">Sim 4</div><div class="font-bold text-[var(--success)]">${sims[3]}</div></div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectGradeSystem(id) {
+      selectedSystem = id;
+      renderSGPA();
+    }
+
+    function renderMissing() {
+      const container = document.getElementById('missing-list');
+      container.innerHTML = MISSING_ITEMS.map(item => {
+        const done = checkedGaps.has(item.id);
+        const badgeClass = item.priority === 'HIGH'
+          ? 'pill-error border-[var(--error)]'
+          : item.priority === 'MEDIUM'
+            ? 'pill-warning border-[var(--warning)]'
+            : 'bg-[var(--secondary)] text-[var(--secondary-foreground)] border-[var(--border)]';
+
+        return `
+          <div class="bg-[var(--card)] border ${done ? 'border-[var(--success)] opacity-75' : 'border-[var(--border)]'} rounded-xl p-4 flex items-start gap-3">
+            <input type="checkbox" ${done ? 'checked' : ''} onchange="toggleGap('${item.id}')" class="mt-1 w-4 h-4 accent-[var(--primary)] cursor-pointer shrink-0" />
+            <div class="space-y-1.5 flex-1 min-w-0">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-xs font-mono font-bold px-2 py-0.5 rounded border ${badgeClass}">${item.priority}</span>
+                  <span class="text-sm font-bold ${done ? 'line-through' : ''}">${item.course}</span>
+                </div>
+                <span class="text-xs font-mono font-semibold text-[var(--warning)]">${item.marks} marks</span>
+              </div>
+              <p class="text-xs text-[var(--foreground)]">${item.question}</p>
+              <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-[var(--muted-foreground)]">
+                <span><strong>Ask:</strong> ${item.who}</span>
+                <span><strong>Why it matters:</strong> ${item.why}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderTimeline() {
+      const container = document.getElementById('timeline-list');
+      container.innerHTML = TIMELINE.map(t => `
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-start gap-3">
+          <div class="sm:w-44 shrink-0 space-y-1">
+            <div class="text-sm font-bold font-mono">${t.date}</div>
+            <div class="text-xs text-[var(--muted-foreground)]">${t.day}</div>
+            <span class="inline-block text-xs font-semibold px-2 py-0.5 rounded text-[var(--primary-foreground)]" style="background-color:${t.tone}">${t.badge}</span>
+          </div>
+          <div class="flex-1 space-y-1 min-w-0">
+            <ul class="list-disc pl-4 space-y-1 text-xs">
+              ${t.items.map(i => `<li>${i}</li>`).join('')}
+            </ul>
+          </div>
+          <div class="sm:text-right shrink-0">
+            <span class="inline-block px-2.5 py-1 rounded-md bg-[var(--background)] border border-[var(--border)] font-mono text-xs font-bold">${t.marks}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleSubject(id) {
+      if (expandedIds.has(id)) expandedIds.delete(id);
+      else expandedIds.add(id);
+      renderSubjects();
+    }
+
+    function toggleGap(id) {
+      if (checkedGaps.has(id)) checkedGaps.delete(id);
+      else checkedGaps.add(id);
+      renderMissing();
+    }
+
+    function setFilter(f) {
+      currentFilter = f;
+      ['all', '100', '50', 'gaps'].forEach(k => {
+        document.getElementById('flt-' + k).setAttribute('data-active', k === f ? 'true' : 'false');
+      });
+      renderSubjects();
+    }
+
+    function switchTab(tab) {
+      ['overview', 'missing', 'timeline', 'sgpa'].forEach(t => {
+        document.getElementById('tab-' + t).setAttribute('data-active', t === tab ? 'true' : 'false');
+        document.getElementById('view-' + t).classList.toggle('hidden', t !== tab);
+      });
+    }
+
+    function updateThemeBtnLabel() {
+      const btn = document.getElementById('theme-toggle-btn');
+      if (!btn) return;
+      const theme = document.documentElement.getAttribute('data-theme');
+      btn.textContent = theme === 'dark' ? '☀️ Light' : '🌙 Dark';
+    }
+
+    function toggleStandaloneTheme() {
+      const curr = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', curr);
+      try { localStorage.setItem('sem1-map-theme', curr); } catch (e) {}
+      updateThemeBtnLabel();
+    }
+
+    updateThemeBtnLabel();
+    renderSubjects();
+    renderSGPA();
+    renderMissing();
+    renderTimeline();
+  </script>
+</body>
+</html>
