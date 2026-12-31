@@ -19,6 +19,12 @@ After surviving all of that, I went to submit my C Programming assignment to Ma'
 
 Not a single thing went according to plan today. The whole trip felt like one giant waste of time, energy, and mood.
 
+<p align="center">
+  <img src="./assets/newton-durian.jpg" alt="Me trying to submit assignments peacefully today" width="320" />
+  <br />
+  <em>Literally me walking into college today trying to submit my assignments peacefully.</em>
+</p>
+
 ---
 
 ### Real Takeaway (After Cooling Off a Bit)
